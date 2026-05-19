@@ -5,25 +5,22 @@
 | Phase | Description | Status | Progress |
 |-------|------------|--------|----------|
 | Phase 1 | Raw Masterplan | ✅ Done | 100% |
-| Phase 2 | Deep Research (Vooronderzoek) | 🔄 In Progress | 0% |
-| Phase 3 | Masterplan Refinement | ⏳ Pending | 0% |
+| Phase 2 | Deep Research (Vooronderzoek) | ✅ Done | 100% |
+| Phase 3 | Masterplan Refinement | 🔄 In Progress | 0% |
 | Phase 4 | Topic-Specific Research | ⏳ Pending | 0% |
 | Phase 5 | Skill Creation | ⏳ Pending | 0% |
 | Phase 6 | Validation | ⏳ Pending | 0% |
 | Phase 7 | Publication | ⏳ Pending | 0% |
 
-**Overall Progress**: 14% (Phase 1 complete: raw masterplan + sources + decisions)
+**Overall Progress**: 28% (Phase 2 complete: 9560-word vooronderzoek, 36 WebFetch verifications, 17 new sub-topics surfaced)
 
 ## Next Steps
 
-1. Phase 2: Deep Research
-   - 3 parallel opus research agents (API surface / WGSL / advanced topics)
-   - Produce `docs/research/vooronderzoek-webgpu.md` (2000+ words)
-   - Verify all content via WebFetch against SOURCES.md approved URLs
-2. Phase 3: Masterplan Refinement
-   - Refinement Decisions table (MERGE / DROP / SPLIT / ADD)
+1. Phase 3: Masterplan Refinement (IN PROGRESS)
+   - Refinement Decisions table (MERGE / DROP / SPLIT / ADD) from 17 new sub-topics
    - Batch execution plan + agent prompts per skill
    - User checkpoint before Phase 4/5 (BOOTSTRAP-RUNBOOK §5.4)
+2. Phase 4+5: Topic research + skill creation via tmux-orchestration (3 workers)
 
 ## Skill Summary
 
