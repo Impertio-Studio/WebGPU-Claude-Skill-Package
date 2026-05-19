@@ -240,10 +240,11 @@ Quality gate before done : validate-frontmatter.js, validate-language.js,
 validate-line-count.js, validate-structure.js, validate-emdash.js all exit 0.
 ```
 
-> **NOTE** : This is the worked example. The remaining 34 per-skill prompt blocks follow
-> the identical shape. They are expanded in the section "Batches 1 (cont.) to 12" below,
-> one block per skill, each deriving Scope / Research / Anti-patterns from its inventory
-> row. Workers receive one block per `tmo task`.
+> **NOTE** : This is the worked example. The orchestrator composes each remaining
+> per-skill agent prompt directly from that skill's row in the Definitive Skill Inventory
+> (Scope, Key APIs, Research, Deps) plus the Shared Quality Rules, YAML Frontmatter, and
+> SKILL.md Structure sections above. One agent per skill, dispatched in batches of 3 per
+> the Batch Execution Plan. Phase 5 mode : in-process Agent batches (approved 2026-05-20).
 
 ---
 
