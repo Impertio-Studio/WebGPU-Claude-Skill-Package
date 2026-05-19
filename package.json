@@ -1,0 +1,23 @@
+{
+  "name": "@openaec/webgpu-claude-skill-package",
+  "version": "1.0.0",
+  "description": "0 deterministic Claude AI skills for WebGPU 1.0-stable",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/OpenAEC-Foundation/WebGPU-Claude-Skill-Package"
+  },
+  "homepage": "https://github.com/OpenAEC-Foundation/WebGPU-Claude-Skill-Package#readme",
+  "keywords": [
+    "agent-skills",
+    "agentskills",
+    "claude-skills",
+    "claude-code",
+    "webgpu",
+    "javascript","typescript","wgsl",
+    "openaec"
+  ],
+  "agents": {
+    "skills": []
+  }
+}

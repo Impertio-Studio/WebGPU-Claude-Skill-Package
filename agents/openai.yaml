@@ -1,0 +1,7 @@
+# OpenAI Codex skill discovery
+# https://platform.openai.com/docs/codex/skills
+name: webgpu-claude-skill-package
+description: >
+  0 deterministic Claude AI skills for WebGPU 1.0-stable.
+  Deterministic Claude skills for native WebGPU and WGSL : adapter/device/queue, pipelines, buffers, bind groups, compute shaders, render passes, framework-agnostic
+skills_directory: ./skills/source
