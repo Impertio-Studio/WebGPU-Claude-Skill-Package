@@ -81,4 +81,22 @@ Numbered decisions (D-XXX) with rationale. Immutable once recorded — new decis
 - **Date**: 2026-05-20
 - **Decision**: Use the standard 5 categories (core, syntax, impl, errors, agents) plus one extra `wgsl/` category.
 - **Rationale**: WebGPU splits cleanly into a host-side JS/TS API and a device-side shader language. WGSL is large enough (types, address spaces, three shader stages, builtins) to warrant its own category rather than diluting `syntax/`.
-- **Consequence**: Skill naming `webgpu-wgsl-{topic}`. Directory `skills/source/wgsl/`. Dependency chain becomes `core → syntax → wgsl → impl → errors → agents`.
+- **Consequence**: Skill naming `webgpu-wgsl-{topic}`. Directory `skills/source/webgpu-wgsl/`. Dependency chain becomes `core → syntax → wgsl → impl → errors → agents`.
+
+---
+
+## D-010: 35-Skill Scope, Phase 4 Conditional Skip
+
+- **Date**: 2026-05-20
+- **Decision**: The definitive package is 35 skills across 6 categories (core 6, syntax 7, wgsl 8, impl 9, errors 3, agents 2). Phase 4 (per-skill topic research) is performed ONLY when a batch needs depth beyond the Phase 2 vooronderzoek; otherwise it is skipped and the batch goes straight to skill creation against the vooronderzoek reference.
+- **Rationale**: The Phase 2 vooronderzoek is 9560 words, dense, and fully WebFetch-verified against W3C/MDN/gpuweb sources. Re-researching every skill duplicates verified work. The Docker package established this skip-pattern (L-001): when deep research is comprehensive, per-skill research adds cost without value.
+- **Consequence**: The masterplan's per-skill prompts reference numbered vooronderzoek sections (PART A/B/C). Topic-research files in `docs/research/topic-research/` are created only for skills whose batch is flagged as needing extra depth.
+
+---
+
+## D-011: WebGPU Version Baseline Corrected
+
+- **Date**: 2026-05-20
+- **Decision**: The supported version baseline is WebGPU 1.0-stable on Chrome 113+, Safari 26+, Firefox 141+.
+- **Rationale**: The bootstrap workspace inherited an inferred label of "Safari 18". Phase 2 research verified that WebKit shipped WebGPU in the Safari 26 / iOS 26 family (mid-2025). The inferred label was wrong.
+- **Consequence**: All skills, README, and banner use "Safari 26+". Skills annotate feature-gated APIs (`shader-f16`, `timestamp-query`, `subgroups`) explicitly because vendor support diverges.

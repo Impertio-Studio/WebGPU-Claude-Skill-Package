@@ -26,12 +26,13 @@
 
 | Category | Estimated | Created | Validated |
 |----------|-----------|---------|-----------|
-| syntax/ | TBD | 0 | 0 |
-| impl/ | TBD | 0 | 0 |
-| errors/ | TBD | 0 | 0 |
-| core/ | TBD | 0 | 0 |
-| agents/ | TBD | 0 | 0 |
-| **Total** | **TBD** | **0** | **0** |
+| core/ | 6 | 0 | 0 |
+| syntax/ | 7 | 0 | 0 |
+| wgsl/ | 8 | 0 | 0 |
+| impl/ | 9 | 0 | 0 |
+| errors/ | 3 | 0 | 0 |
+| agents/ | 2 | 0 | 0 |
+| **Total** | **35** | **0** | **0** |
 
 ## Changelog
 
