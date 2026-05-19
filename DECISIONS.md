@@ -64,3 +64,21 @@ Numbered decisions (D-XXX) with rationale. Immutable once recorded — new decis
 - **Decision**: Publish all skill packages under the OpenAEC Foundation GitHub organization.
 - **Rationale**: Centralized, consistent branding. Community ownership. Discoverability.
 - **Consequence**: All repos follow OpenAEC naming conventions and include social preview banners with OpenAEC branding.
+
+---
+
+## D-008: Framework-Agnostic Scope (Native WebGPU + WGSL Only)
+
+- **Date**: 2026-05-20
+- **Decision**: This package covers the native WebGPU JavaScript/TypeScript API and the native WGSL shader language ONLY. It explicitly excludes Three.js, the Three.js Shading Language (TSL), Babylon.js, and `@react-three/fiber`.
+- **Rationale**: `dgreenheck/webgpu-claude-skill` already covers Three.js + TSL. Overlapping that scope adds maintenance cost with no differentiation. Pure spec-level coverage serves developers working directly against the WebGPU API and the broadest set of downstream frameworks.
+- **Consequence**: All code examples use `navigator.gpu`, raw `GPUDevice` calls, and hand-written WGSL. No engine-specific abstractions. README states this positioning explicitly.
+
+---
+
+## D-009: Six-Category Model (Standard 5 + wgsl)
+
+- **Date**: 2026-05-20
+- **Decision**: Use the standard 5 categories (core, syntax, impl, errors, agents) plus one extra `wgsl/` category.
+- **Rationale**: WebGPU splits cleanly into a host-side JS/TS API and a device-side shader language. WGSL is large enough (types, address spaces, three shader stages, builtins) to warrant its own category rather than diluting `syntax/`.
+- **Consequence**: Skill naming `webgpu-wgsl-{topic}`. Directory `skills/source/wgsl/`. Dependency chain becomes `core → syntax → wgsl → impl → errors → agents`.
