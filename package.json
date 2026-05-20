@@ -5,9 +5,9 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/OpenAEC-Foundation/WebGPU-Claude-Skill-Package"
+    "url": "https://github.com/Impertio-Studio/WebGPU-Claude-Skill-Package"
   },
-  "homepage": "https://github.com/OpenAEC-Foundation/WebGPU-Claude-Skill-Package#readme",
+  "homepage": "https://github.com/Impertio-Studio/WebGPU-Claude-Skill-Package#readme",
   "keywords": [
     "agent-skills",
     "agentskills",

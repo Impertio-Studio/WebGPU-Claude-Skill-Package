@@ -60,14 +60,14 @@ See [INDEX.md](INDEX.md) for the complete skill catalog with descriptions and de
 
 ```bash
 # Clone the full package
-git clone https://github.com/OpenAEC-Foundation/WebGPU-Claude-Skill-Package.git
+git clone https://github.com/Impertio-Studio/WebGPU-Claude-Skill-Package.git
 cp -r WebGPU-Claude-Skill-Package/skills/source/ ~/.claude/skills/webgpu/
 ```
 
 ### As git submodule
 
 ```bash
-git submodule add https://github.com/OpenAEC-Foundation/WebGPU-Claude-Skill-Package.git .claude/skills/webgpu
+git submodule add https://github.com/Impertio-Studio/WebGPU-Claude-Skill-Package.git .claude/skills/webgpu
 ```
 
 ### Via npm-agentskills standard
