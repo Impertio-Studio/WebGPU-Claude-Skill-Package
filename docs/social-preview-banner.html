@@ -10,7 +10,7 @@
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
   body {
-    background: {{BG_COLOR}};
+    background: #1A1A24;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -20,7 +20,7 @@
   .banner {
     width: 1280px;
     height: 640px;
-    background: {{BG_COLOR}};
+    background: #1A1A24;
     position: relative;
     overflow: hidden;
     display: flex;
@@ -33,7 +33,7 @@
     left: 0;
     right: 0;
     height: 4px;
-    background: linear-gradient(90deg, {{BRAND_PRIMARY}} 0%, {{BRAND_SECONDARY}} 50%, {{BRAND_ACCENT}} 100%);
+    background: linear-gradient(90deg, #FF5C5C 0%, #4FC3F7 50%, #A855F7 100%);
   }
 
   /* Subtle blueprint grid */
@@ -73,7 +73,7 @@
     font-family: 'Space Grotesk', system-ui, sans-serif;
     font-size: 26px;
     font-weight: 700;
-    color: {{BRAND_PRIMARY}};
+    color: #FF5C5C;
     letter-spacing: 4px;
     text-transform: uppercase;
     margin-bottom: 22px;
@@ -106,9 +106,9 @@
     border: 2px solid;
   }
 
-  .badge-1 { border-color: {{BRAND_PRIMARY}};   color: {{BRAND_PRIMARY}}; }
-  .badge-2 { border-color: {{BRAND_SECONDARY}}; color: {{BRAND_SECONDARY}}; }
-  .badge-3 { border-color: {{BRAND_ACCENT}};    color: {{BRAND_ACCENT}}; }
+  .badge-1 { border-color: #FF5C5C;   color: #FF5C5C; }
+  .badge-2 { border-color: #4FC3F7; color: #4FC3F7; }
+  .badge-3 { border-color: #A855F7;    color: #A855F7; }
 
   .versions {
     font-family: 'JetBrains Mono', monospace;
@@ -181,16 +181,16 @@
   }
 
   .comment  { color: #A1A1AA; }
-  .keyword  { color: {{BRAND_PRIMARY}}; }
-  .function { color: {{BRAND_SECONDARY}}; }
+  .keyword  { color: #FF5C5C; }
+  .function { color: #4FC3F7; }
   .string   { color: #34D399; }
-  .operator { color: {{BRAND_ACCENT}}; }
+  .operator { color: #A855F7; }
   .type     { color: #3178C6; }
   .cursor {
     display: inline-block;
     width: 8px;
     height: 17px;
-    background: {{BRAND_PRIMARY}};
+    background: #FF5C5C;
     vertical-align: text-bottom;
   }
 
@@ -211,7 +211,7 @@
   }
 
   .foundation-name .open { color: #FAFAF9; }
-  .foundation-name .aec  { color: {{BRAND_PRIMARY}}; }
+  .foundation-name .aec  { color: #FF5C5C; }
 
   .foundation-sub {
     font-family: 'Inter', system-ui, sans-serif;
@@ -228,18 +228,18 @@
 
     <!-- Left: text content -->
     <div class="left">
-      <div class="number">0</div>
+      <div class="number">35</div>
       <div class="title">Deterministic Skills</div>
-      <div class="subtitle">for {{TECH_TAGLINE}}</div>
+      <div class="subtitle">for native WebGPU and WGSL</div>
 
       <div class="badges">
-        <div class="badge badge-1">{{BADGE_1}}</div>
-        <div class="badge badge-2">{{BADGE_2}}</div>
-        <div class="badge badge-3">{{BADGE_3}}</div>
+        <div class="badge badge-1">WebGPU 1.0</div>
+        <div class="badge badge-2">WGSL</div>
+        <div class="badge badge-3">6 Categories</div>
       </div>
 
       <div class="versions">
-        {{VERSION_LINE}}
+        Chrome 113+ <span class="sep">│</span> Safari 26+ <span class="sep">│</span> Firefox 141+
       </div>
     </div>
 
@@ -250,10 +250,17 @@
           <div class="dot dot-red"></div>
           <div class="dot dot-yellow"></div>
           <div class="dot dot-green"></div>
-          <span class="code-filename">{{CODE_FILENAME}}</span>
+          <span class="code-filename">webgpu-init.js</span>
         </div>
         <div class="code-body">
-          {{CODE_BODY}}
+          <span class="comment">// ALWAYS null-check the adapter</span><br>
+          <span class="keyword">const</span> adapter <span class="operator">=</span> <span class="keyword">await</span><br>
+          &nbsp;&nbsp;navigator.gpu.<span class="function">requestAdapter</span>();<br>
+          <span class="keyword">if</span> (<span class="operator">!</span>adapter) <span class="keyword">throw</span> <span class="keyword">new</span> <span class="type">Error</span>(<span class="string">"No WebGPU"</span>);<br>
+          <span class="keyword">const</span> device <span class="operator">=</span> <span class="keyword">await</span><br>
+          &nbsp;&nbsp;adapter.<span class="function">requestDevice</span>();<br>
+          <span class="comment">// recover explicitly, never silently</span><br>
+          device.lost.<span class="function">then</span>(<span class="function">recreateDevice</span>);<br>
           <span class="cursor"></span>
         </div>
       </div>
@@ -271,17 +278,17 @@
 <!--
 TEMPLATE VARIABLES:
 ==================
-{{BG_COLOR}}         — Background color (e.g., #1A1A2E, #2A2A32)
-{{BRAND_PRIMARY}}    — Primary brand color (e.g., #61DAFB for React, #FFC131 for Tauri)
-{{BRAND_SECONDARY}}  — Secondary color (e.g., #3178C6 for TypeScript)
-{{BRAND_ACCENT}}     — Accent color (e.g., #A855F7 for purple)
+#1A1A24         — Background color (e.g., #1A1A2E, #2A2A32)
+#FF5C5C    — Primary brand color (e.g., #61DAFB for React, #FFC131 for Tauri)
+#4FC3F7  — Secondary color (e.g., #3178C6 for TypeScript)
+#A855F7     — Accent color (e.g., #A855F7 for purple)
 0      — Number of skills (e.g., 24, 27)
-{{TECH_TAGLINE}}     — Short tagline (e.g., "expert-level React 18 & 19 development")
-{{BADGE_1}}          — First badge text (e.g., "React 18 + 19")
-{{BADGE_2}}          — Second badge text (e.g., "TypeScript")
-{{BADGE_3}}          — Third badge text (e.g., "18 Hooks")
+native WebGPU and WGSL     — Short tagline (e.g., "expert-level React 18 & 19 development")
+WebGPU 1.0          — First badge text (e.g., "React 18 + 19")
+WGSL          — Second badge text (e.g., "TypeScript")
+6 Categories          — Third badge text (e.g., "18 Hooks")
 {{VERSION_LINE}}     — Version info with HTML separators using <span class="sep">│</span>
-{{CODE_FILENAME}}    — Filename in code window titlebar (e.g., "App.tsx", "lib.rs")
+webgpu-init.js    — Filename in code window titlebar (e.g., "App.tsx", "lib.rs")
 {{CODE_BODY}}        — HTML-formatted code snippet using span classes: .comment, .keyword, .function, .string, .operator, .type
 
 BRAND COLOR REFERENCE:

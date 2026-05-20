@@ -1,16 +1,16 @@
 # WebGPU : Claude Skill Package
 
 <p align="center">
-  <img src="docs/social-preview.png" alt="0 Deterministic Skills for WebGPU" width="100%">
+  <img src="docs/social-preview.png" alt="35 Deterministic Skills for WebGPU" width="100%">
 </p>
 
 ![Claude Code Ready](https://img.shields.io/badge/Claude_Code-Ready-blue?style=flat-square)
-![WebGPU](https://img.shields.io/badge/WebGPU-1.0-stable-0A66C2?style=flat-square)
-![Skills](https://img.shields.io/badge/Skills-0-green?style=flat-square)
+![WebGPU](https://img.shields.io/badge/WebGPU-1.0__stable-FF5C5C?style=flat-square)
+![Skills](https://img.shields.io/badge/Skills-35-green?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)
 ![Agent Skills](https://img.shields.io/badge/agent--skills-compatible-purple?style=flat-square)
 
-**0 deterministic Claude AI skills for WebGPU. Deterministic Claude skills for native WebGPU and WGSL : adapter/device/queue, pipelines, buffers, bind groups, compute shaders, render passes, framework-agnostic**
+**35 deterministic Claude AI skills for native WebGPU and WGSL: adapter/device/queue, pipelines, buffers, bind groups, the WGSL shader language, compute and render workflows, error handling. Framework-agnostic, no Three.js, TSL, or Babylon.js.**
 
 Built on the [Agent Skills](https://agentskills.org) open standard. Discoverable via npm-agentskills manifest and OpenAI Codex skill discovery.
 
@@ -18,28 +18,39 @@ Built on the [Agent Skills](https://agentskills.org) open standard. Discoverable
 
 Without skills, Claude lacks deterministic guidance for WebGPU patterns:
 
-```{{LANGUAGE}}
-// Wrong : {{WRONG_PATTERN_DESCRIPTION}}
-{{WRONG_CODE_EXAMPLE}}
+```js
+// Wrong: bytesPerRow must be a multiple of 256
+encoder.copyTextureToBuffer(
+  { texture },
+  { buffer, bytesPerRow: width * 4 },   // fails validation when width*4 % 256 != 0
+  [width, height]
+);
 ```
 
 With this skill package, Claude produces correct patterns:
 
-```{{LANGUAGE}}
-// Correct : {{CORRECT_PATTERN_DESCRIPTION}}
-{{CORRECT_CODE_EXAMPLE}}
+```js
+// Correct: pad bytesPerRow up to the next 256-byte multiple
+const bytesPerRow = Math.ceil((width * 4) / 256) * 256;
+encoder.copyTextureToBuffer(
+  { texture },
+  { buffer, bytesPerRow },
+  [width, height]
+);
+// then strip the per-row padding on the CPU after mapAsync
 ```
 
 ## What's Inside
 
 | Category | Count | Purpose |
 |----------|:-----:|---------|
-| **core/** | 0 | Architecture, cross-cutting concerns |
-| **syntax/** | 0 | API syntax, code patterns, signatures |
-| **impl/** | 0 | Step-by-step development workflows |
-| **errors/** | 0 | Error handling, debugging, anti-patterns |
-| **agents/** | 0 | Validation, code generation, orchestration |
-| **Total** | **0** | |
+| **core/** | 6 | Architecture, runtime model, cross-cutting concerns |
+| **syntax/** | 7 | Host-side JS/TS API objects and descriptors |
+| **wgsl/** | 8 | WGSL shader language and the three shader stages |
+| **impl/** | 9 | End-to-end rendering and compute workflows |
+| **errors/** | 3 | Error handling, validation, debugging, recovery |
+| **agents/** | 2 | Orchestration and code-quality validation |
+| **Total** | **35** | |
 
 See [INDEX.md](INDEX.md) for the complete skill catalog with descriptions and dependency graph.
 

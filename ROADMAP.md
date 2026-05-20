@@ -9,20 +9,12 @@
 | Phase 3 | Masterplan Refinement | ✅ Done | 100% |
 | Phase 4 | Topic-Specific Research | ✅ Done (skipped per D-010) | 100% |
 | Phase 5 | Skill Creation | ✅ Done | 100% |
-| Phase 6 | Validation | ⏳ Next | 0% |
-| Phase 7 | Publication | ⏳ Pending | 0% |
+| Phase 6 | Validation | ✅ Done | 100% |
+| Phase 7 | Publication | ✅ Done | 100% |
 
-**Overall Progress**: 71% (Phases 1-5 complete: 35 skills created across 6 categories, all passing the 5-validator quality gate)
+**Status**: COMPLETE — v1.0.0 published. 35 skills across 6 categories.
 
-## Next Steps
-
-Phase 5 stopped here by explicit instruction ("Na Phase 5: STOP. Geen push."). No
-GitHub remote, no push. Work committed locally on branch main.
-
-Remaining for a future session:
-1. Phase 6: Validation + audit (P-010 self-audit, functional sample-test, audit-report)
-2. Phase 6.5: Discovery manifests (package.json agents.skills[], agents/openai.yaml, INDEX.md), Keywords polish pass
-3. Phase 7: README finalize, social preview banner, GitHub publication under OpenAEC-Foundation, v1.0.0 release
+**Overall Progress**: 100%
 
 ## Skill Summary
 
