@@ -1,7 +1,7 @@
 {
   "name": "@openaec/webgpu-claude-skill-package",
   "version": "1.0.0",
-  "description": "0 deterministic Claude AI skills for WebGPU 1.0-stable",
+  "description": "35 deterministic Claude AI skills for WebGPU 1.0-stable",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -14,10 +14,153 @@
     "claude-skills",
     "claude-code",
     "webgpu",
-    "javascript","typescript","wgsl",
+    "javascript",
+    "typescript",
+    "wgsl",
     "openaec"
   ],
   "agents": {
-    "skills": []
+    "skills": [
+      {
+        "name": "webgpu-agents-pipeline-orchestrator",
+        "path": "./skills/source/webgpu-agents/webgpu-agents-pipeline-orchestrator"
+      },
+      {
+        "name": "webgpu-agents-quality-validator",
+        "path": "./skills/source/webgpu-agents/webgpu-agents-quality-validator"
+      },
+      {
+        "name": "webgpu-core-architecture",
+        "path": "./skills/source/webgpu-core/webgpu-core-architecture"
+      },
+      {
+        "name": "webgpu-core-cross-browser",
+        "path": "./skills/source/webgpu-core/webgpu-core-cross-browser"
+      },
+      {
+        "name": "webgpu-core-limits-features",
+        "path": "./skills/source/webgpu-core/webgpu-core-limits-features"
+      },
+      {
+        "name": "webgpu-core-memory-model",
+        "path": "./skills/source/webgpu-core/webgpu-core-memory-model"
+      },
+      {
+        "name": "webgpu-core-pipeline-architecture",
+        "path": "./skills/source/webgpu-core/webgpu-core-pipeline-architecture"
+      },
+      {
+        "name": "webgpu-core-workers",
+        "path": "./skills/source/webgpu-core/webgpu-core-workers"
+      },
+      {
+        "name": "webgpu-errors-debugging",
+        "path": "./skills/source/webgpu-errors/webgpu-errors-debugging"
+      },
+      {
+        "name": "webgpu-errors-device-loss",
+        "path": "./skills/source/webgpu-errors/webgpu-errors-device-loss"
+      },
+      {
+        "name": "webgpu-errors-validation",
+        "path": "./skills/source/webgpu-errors/webgpu-errors-validation"
+      },
+      {
+        "name": "webgpu-impl-async-patterns",
+        "path": "./skills/source/webgpu-impl/webgpu-impl-async-patterns"
+      },
+      {
+        "name": "webgpu-impl-buffer-upload",
+        "path": "./skills/source/webgpu-impl/webgpu-impl-buffer-upload"
+      },
+      {
+        "name": "webgpu-impl-compute-usecases",
+        "path": "./skills/source/webgpu-impl/webgpu-impl-compute-usecases"
+      },
+      {
+        "name": "webgpu-impl-instancing-indirect",
+        "path": "./skills/source/webgpu-impl/webgpu-impl-instancing-indirect"
+      },
+      {
+        "name": "webgpu-impl-multipass",
+        "path": "./skills/source/webgpu-impl/webgpu-impl-multipass"
+      },
+      {
+        "name": "webgpu-impl-performance",
+        "path": "./skills/source/webgpu-impl/webgpu-impl-performance"
+      },
+      {
+        "name": "webgpu-impl-render-targets",
+        "path": "./skills/source/webgpu-impl/webgpu-impl-render-targets"
+      },
+      {
+        "name": "webgpu-impl-render-usecases",
+        "path": "./skills/source/webgpu-impl/webgpu-impl-render-usecases"
+      },
+      {
+        "name": "webgpu-impl-webgl-migration",
+        "path": "./skills/source/webgpu-impl/webgpu-impl-webgl-migration"
+      },
+      {
+        "name": "webgpu-syntax-bind-groups",
+        "path": "./skills/source/webgpu-syntax/webgpu-syntax-bind-groups"
+      },
+      {
+        "name": "webgpu-syntax-buffers",
+        "path": "./skills/source/webgpu-syntax/webgpu-syntax-buffers"
+      },
+      {
+        "name": "webgpu-syntax-canvas-context",
+        "path": "./skills/source/webgpu-syntax/webgpu-syntax-canvas-context"
+      },
+      {
+        "name": "webgpu-syntax-command-encoder",
+        "path": "./skills/source/webgpu-syntax/webgpu-syntax-command-encoder"
+      },
+      {
+        "name": "webgpu-syntax-compute-pipeline",
+        "path": "./skills/source/webgpu-syntax/webgpu-syntax-compute-pipeline"
+      },
+      {
+        "name": "webgpu-syntax-render-pipeline",
+        "path": "./skills/source/webgpu-syntax/webgpu-syntax-render-pipeline"
+      },
+      {
+        "name": "webgpu-syntax-textures",
+        "path": "./skills/source/webgpu-syntax/webgpu-syntax-textures"
+      },
+      {
+        "name": "webgpu-wgsl-builtins",
+        "path": "./skills/source/webgpu-wgsl/webgpu-wgsl-builtins"
+      },
+      {
+        "name": "webgpu-wgsl-compute-shaders",
+        "path": "./skills/source/webgpu-wgsl/webgpu-wgsl-compute-shaders"
+      },
+      {
+        "name": "webgpu-wgsl-fragment-shaders",
+        "path": "./skills/source/webgpu-wgsl/webgpu-wgsl-fragment-shaders"
+      },
+      {
+        "name": "webgpu-wgsl-memory-layout",
+        "path": "./skills/source/webgpu-wgsl/webgpu-wgsl-memory-layout"
+      },
+      {
+        "name": "webgpu-wgsl-syntax",
+        "path": "./skills/source/webgpu-wgsl/webgpu-wgsl-syntax"
+      },
+      {
+        "name": "webgpu-wgsl-textures",
+        "path": "./skills/source/webgpu-wgsl/webgpu-wgsl-textures"
+      },
+      {
+        "name": "webgpu-wgsl-uniformity",
+        "path": "./skills/source/webgpu-wgsl/webgpu-wgsl-uniformity"
+      },
+      {
+        "name": "webgpu-wgsl-vertex-shaders",
+        "path": "./skills/source/webgpu-wgsl/webgpu-wgsl-vertex-shaders"
+      }
+    ]
   }
 }
